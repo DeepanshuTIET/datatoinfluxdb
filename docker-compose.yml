@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  influxdb:
+    image: influxdb:2.7
+    container_name: kite_influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=password123
+      - DOCKER_INFLUXDB_INIT_ORG=kite_org
+      - DOCKER_INFLUXDB_INIT_BUCKET=kite_data
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=kite_token_123456789
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    restart: unless-stopped
+    networks:
+      - kite_network
+
+networks:
+  kite_network:
+    driver: bridge
+
